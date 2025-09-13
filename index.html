@@ -1,0 +1,186 @@
+<?php require_once 'api/auth.php'; ?>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Gestion Commerciale</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        .nav-right {
+            margin-left: auto;
+            display: flex;
+            gap: 10px;
+        }
+        .logout-btn {
+            background-color: #dc3545;
+        }
+        .logout-btn:hover {
+            background-color: #c82333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Gestion Commerciale</h1>
+            <nav>
+                <button onclick="window.location.href='dashboard.php'">Tableau de Bord</button>
+                <button onclick="showSection('products')" class="active">Produits</button>
+                <button onclick="showSection('categories')">Categories</button>
+                <button onclick="showSection('brands')" class="active">Marques</button>
+                <button onclick="window.location.href='ordre.php'">Commandes</button>
+                <button onclick="window.location.href='rapport.php'">Rapports</button>
+                <div class="nav-right">
+                    <button onclick="window.location.href='settings.php'" class="settings-btn">
+                        <i class="fas fa-cog"></i> Paramètres
+                    </button>
+                    <button onclick="window.location.href='logout.php'" class="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> Déconnexion
+                    </button>
+                </div>
+            </nav>
+        </header>
+
+        <main>
+            <section id="products" class="section">
+                <div class="section-header">
+                    <h2>Gestion des Produits</h2>
+                    <button onclick="toggleProductForm()" class="btn-add">
+                        <i class="fas fa-plus"></i> Ajouter un Produit
+                    </button>
+                </div>
+
+                <form id="productForm" class="form-hidden">
+                    <input type="hidden" id="productId">
+                    <div class="form-group">
+                        <label for="productName">Nom de Produit :</label>
+                        <input type="text" id="productName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="categorySelect">Categorie :</label>
+                        <select id="categorySelect" required>
+                            <option value="">Sélectionner une categorie</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="brandSelect">Marque :</label>
+                        <select id="brandSelect" required>
+                            <option value="">Sélectionner une Marque</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="size">Taille :</label>
+                        <input type="text" id="size">
+                    </div>
+                    <div class="form-group">
+                        <label for="color">Couleur :</label>
+                        <input type="text" id="color">
+                    </div>
+                    <div class="form-group">
+                        <label for="buyPrice">Prix d'Achat :</label>
+                        <input type="number" id="buyPrice" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="sellPrice">Prix de Vente :</label>
+                        <input type="number" id="sellPrice" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="quantity">Quantité :</label>
+                        <input type="number" 
+                               id="quantity" 
+                               oninput="updateTotal()" 
+                               min="1" 
+                               required>
+                        <span id="stockAvailable" class="stock-info"></span>
+                    </div>
+                    <div class="button-group">
+                        <button type="submit" class="btn-edit">Enregistrer</button>
+                        <button type="button" onclick="toggleProductForm()" class="btn-delete">Annuler</button>
+                    </div>
+                </form>
+
+                <table id="productsTable">
+                    <thead>
+                        <tr>
+                            <th>Nom</th>
+                            <th>Categorie</th>
+                            <th>Marque</th>
+                            <th>Taille</th>
+                            <th>Couleur</th>
+                            <th>Prix d'Achat</th>
+                            <th>Prix de Vente </th>
+                            <th>Stock Disponible</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </section>
+
+            <section id="categories" class="section hidden">
+                <div class="section-header">
+                    <h2>Gestion des Categories</h2>
+                    <button onclick="toggleCategoryForm()" class="btn-add">
+                        <i class="fas fa-plus"></i> Ajouter une Categorie
+                    </button>
+                </div>
+
+                <form id="categoryForm" class="form-hidden">
+                    <div class="form-group">
+                        <label for="categoryName">Nom de la Categorie :</label>
+                        <input type="text" id="categoryName" required>
+                    </div>
+                    <div class="button-group">
+                        <button type="submit" class="btn-edit">Enregistrer</button>
+                        <button type="button" onclick="toggleCategoryForm()" class="btn-delete">Annuler</button>
+                    </div>
+                </form>
+
+                <table id="categoriesTable">
+                    <thead>
+                        <tr>
+                            <th>Nom</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </section>
+
+            <section id="brands" class="section hidden">
+                <div class="section-header">
+                    <h2>Gestion des Marques</h2>
+                    <button onclick="toggleBrandForm()" class="btn-add">
+                        <i class="fas fa-plus"></i> Ajouter une Marque
+                    </button>
+                </div>
+
+                <form id="brandForm" class="form-hidden">
+                    <div class="form-group">
+                        <label for="brandName">Nom du Marque :</label>
+                        <input type="text" id="brandName" required>
+                    </div>
+                    <div class="button-group">
+                        <button type="submit" class="btn-edit">Enregistrer</button>
+                        <button type="button" onclick="toggleBrandForm()" class="btn-delete">Annuler</button>
+                    </div>
+                </form>
+
+                <table id="brandsTable">
+                    <thead>
+                        <tr>
+                            <th>Nom</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

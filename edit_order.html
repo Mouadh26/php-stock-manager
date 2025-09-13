@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modifier Commande</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Gestion de Stock</h1>
+            <nav>
+                <button onclick="window.location.href='dashboard.php'">Dashboard</button>
+                <button onclick="window.location.href='index.html#products'">Produits</button>
+                <button onclick="window.location.href='index.html#categories'">Catégories</button>
+                <button onclick="window.location.href='index.html#brands'">Marques</button>
+                <button onclick="window.location.href='ordre.php'" class="active">Ordres</button>
+                <button onclick="window.location.href='rapport.php'">Rapport</button>
+                <div class="nav-right">
+                    <button onclick="window.location.href='settings.php'" class="settings-btn">
+                        <i class="fas fa-cog"></i> Paramètres
+                    </button>
+                    <button onclick="window.location.href='logout.php'" class="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> Déconnexion
+                    </button>
+                </div>
+            </nav>
+        </header>
+
+        <main>
+            <section class="section">
+                <h2>Modifier la Commande</h2>
+                <form id="editOrderForm">
+                    <input type="hidden" id="orderId">
+                    <div class="form-group">
+                        <label for="orderDate">Date :</label>
+                        <input type="date" id="orderDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="clientName">Nom du client :</label>
+                        <input type="text" id="clientName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="clientContact">Contact :</label>
+                        <input type="text" id="clientContact">
+                    </div>
+                    <div class="form-group">
+                        <label for="grandTotal">Total :</label>
+                        <input type="number" id="grandTotal" step="0.01" required readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="paidAmount">Montant payé :</label>
+                        <input type="number" id="paidAmount" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="dueAmount">Montant dû :</label>
+                        <input type="number" id="dueAmount" step="0.01" readonly>
+                    </div>
+                    <div class="button-group">
+                        <button type="submit" class="btn-edit">
+                            <i class="fas fa-save"></i> Enregistrer
+                        </button>
+                        <button type="button" onclick="window.location.href='liste_commande.php'" class="btn-delete">
+                            <i class="fas fa-times"></i> Annuler
+                        </button>
+                    </div>
+                </form>
+            </section>
+        </main>
+    </div>
+    <script src="edit_order.js"></script>
+</body>
+</html> 

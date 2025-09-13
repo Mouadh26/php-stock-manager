@@ -1,0 +1,454 @@
+/* Style simple pour supprimer le soulignement des liens */
+a {
+    text-decoration: none;
+}
+
+/* Stats Cards */
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stats-container a {
+    text-decoration: none;
+}
+
+.stats-container a:hover,
+.stats-container a:focus,
+.stats-container a:visited,
+.stats-container a:active {
+    text-decoration: none;
+    color: white;
+}
+
+.stat-card {
+    position: relative;
+    padding: 2rem;
+    border-radius: 12px;
+    color: white;
+    overflow: hidden;
+    display: block;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    cursor: pointer;
+}
+
+/* Effets de survol */
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+    color: white; /* Maintient la couleur blanche au survol */
+}
+
+.stat-card:active {
+    transform: translateY(-2px); /* Effet au clic */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.stat-card:visited {
+    color: white; /* Maintient la couleur blanche pour les liens visités */
+}
+
+/* Empêcher la sélection du texte */
+.stat-card * {
+    user-select: none;
+}
+
+/* Couleurs et dégradés */
+.stat-card.green { 
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+    border-left: 5px solid #2E7D32;
+}
+
+.stat-card.blue { 
+    background: linear-gradient(135deg, #2196F3, #1976D2);
+    border-left: 5px solid #0D47A1;
+}
+
+.stat-card.red { 
+    background: linear-gradient(135deg, #f44336, #d32f2f);
+    border-left: 5px solid #B71C1C;
+}
+
+/* Titres des cartes */
+.stat-card h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 500;
+    opacity: 0.9;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Nombres */
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-top: 1rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.stat-badge {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 0.25rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    transition: background-color 0.3s ease;
+}
+
+.stat-card:hover .stat-badge {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Animation au survol */
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,0.1);
+    transform: translateX(-100%);
+    transition: transform 0.5s ease;
+}
+
+.stat-card:hover::before {
+    transform: translateX(0);
+}
+
+/* Animation d'entrée */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.stat-card {
+    animation: fadeInUp 0.5s ease forwards;
+}
+
+.stat-card:nth-child(1) { animation-delay: 0.1s; }
+.stat-card:nth-child(2) { animation-delay: 0.2s; }
+.stat-card:nth-child(3) { animation-delay: 0.3s; }
+
+/* Revenue and Calendar Container */
+.revenue-calendar-container {
+    margin-top: 2rem;
+}
+
+.revenue-card {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+
+.revenue-item {
+    position: relative;
+    padding: 1.5rem;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.revenue-item:hover {
+    transform: translateY(-5px);
+}
+
+.revenue-item h3 {
+    color: #495057;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.revenue-item .amount {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #2196F3;
+    margin: 1rem 0;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.revenue-item .icon {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 1.5rem;
+    color: rgba(33, 150, 243, 0.3);
+}
+
+/* Version responsive */
+@media (max-width: 768px) {
+    .revenue-card {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    .revenue-item {
+        padding: 1rem;
+    }
+
+    .revenue-item .amount {
+        font-size: 2rem;
+    }
+}
+
+/* Calendar Card */
+.calendar-card {
+    background: white;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.calendar-header {
+    margin-bottom: 1rem;
+}
+
+.calendar-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.calendar-nav button {
+    background: none;
+    border: 1px solid #ddd;
+    padding: 0.25rem 0.5rem;
+    cursor: pointer;
+}
+
+.calendar-nav button:hover {
+    background: #f4f4f4;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.5rem;
+}
+
+.calendar-grid .header {
+    font-weight: bold;
+    text-align: center;
+    padding: 0.5rem;
+}
+
+.calendar-grid .day {
+    text-align: center;
+    padding: 0.5rem;
+    border: 1px solid #eee;
+}
+
+.calendar-grid .today {
+    background: #e3f2fd;
+    font-weight: bold;
+}
+
+.calendar-grid .other-month {
+    color: #ccc;
+}
+
+/* Navigation */
+nav button.active {
+    background-color: #555;
+}
+
+/* Navigation améliorée */
+nav {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    padding: 0.5rem 0;
+}
+
+nav button {
+    position: relative;
+    padding: 0.75rem 1.5rem;
+    background-color: #333;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+nav button:hover {
+    background-color: #444;
+    transform: translateY(-2px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+nav button.active {
+    background-color: #4CAF50;
+    font-weight: bold;
+}
+
+nav button.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: rgba(255,255,255,0.5);
+}
+
+/* Animation pour le changement de section */
+.section {
+    transition: opacity 0.3s ease;
+}
+
+.section.hidden {
+    display: none;
+    opacity: 0;
+}
+
+.section:not(.hidden) {
+    opacity: 1;
+}
+
+/* Responsive navigation */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+    }
+    
+    nav button {
+        width: 100%;
+        text-align: center;
+    }
+
+    /* Stats Cards responsifs */
+    .stats-container {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .stat-card {
+        padding: 1.5rem;
+    }
+
+    .stat-number {
+        font-size: 2rem;
+    }
+
+    .stat-card h3 {
+        font-size: 1.1rem;
+    }
+
+    /* Revenue et Calendar Container responsifs */
+    .revenue-calendar-container {
+        grid-template-columns: 1fr;
+    }
+
+    /* Calendar responsif */
+    .calendar-grid {
+        font-size: 0.9rem;
+    }
+
+    .calendar-grid .day {
+        padding: 0.25rem;
+    }
+
+    .calendar-nav {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .calendar-nav button {
+        flex: 1;
+    }
+
+    .current-month {
+        width: 100%;
+        text-align: center;
+        order: -1;
+    }
+
+    /* Revenue Card responsif */
+    .revenue-card {
+        margin-bottom: 1rem;
+    }
+
+    .amount {
+        font-size: 2rem;
+    }
+
+    .day {
+        font-size: 2.5rem;
+    }
+}
+
+/* Styles pour très petits écrans */
+@media (max-width: 480px) {
+    .stat-card h3 {
+        font-size: 1rem;
+    }
+
+    .stat-number {
+        font-size: 1.5rem;
+    }
+
+    .stat-badge {
+        font-size: 0.7rem;
+    }
+
+    .calendar-header h3 {
+        font-size: 1.2rem;
+    }
+
+    .calendar-grid {
+        gap: 0.25rem;
+    }
+
+    .calendar-grid .header {
+        font-size: 0.8rem;
+    }
+}
+
+/* Style pour le bouton Settings */
+.settings-btn {
+    margin-left: auto; /* Pour pousser le bouton à droite */
+    background-color: #2196F3 !important;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.settings-btn i {
+    font-size: 1.1rem;
+    transition: transform 0.3s ease;
+}
+
+.settings-btn:hover i {
+    transform: rotate(90deg);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .settings-btn {
+        margin-left: 0; /* Reset pour mobile */
+        width: 100%;
+        justify-content: center;
+    }
+} 
